@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andela Contract Terms Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8F6; color: #1a1a1a; -webkit-font-smoothing: antialiased; }
+  .header { background: linear-gradient(135deg, #132A2E 0%, #173B3F 40%, #1E4D47 100%); color: #fff; }
+  .header-inner { max-width: 960px; margin: 0 auto; padding: 28px 24px 24px; }
+  .logo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .logo-text { font-family: 'Inria Serif', Georgia, serif; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .internal-badge { font-size: 11px; color: #56E39F; background: rgba(86,227,159,0.12); padding: 2px 8px; border-radius: 4px; margin-left: 4px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+  .header-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: #56E39F; margin-bottom: 6px; font-weight: 600; }
+  .header h1 { font-family: 'Inria Serif', Georgia, serif; font-size: 28px; font-weight: 700; margin: 0 0 4px; line-height: 1.15; letter-spacing: -0.02em; }
+  .header-sub { font-size: 13px; color: rgba(255,255,255,0.55); margin: 0 0 16px; line-height: 1.4; }
+  .header-banner { background: rgba(86,227,159,0.08); border: 1px solid rgba(86,227,159,0.18); border-radius: 8px; padding: 12px 14px; font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.55; }
+  .header-banner strong { color: #fff; }
+  .banner-label { color: #56E39F; font-weight: 700; }
+  .banner-sep { color: rgba(255,255,255,0.4); margin: 0 8px; }
+
+  .content { max-width: 960px; margin: 0 auto; padding: 20px 24px 60px; }
+
+  .search-wrap { position: relative; margin-bottom: 14px; }
+  .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #999; pointer-events: none; }
+  .search-input { width: 100%; padding: 11px 14px 11px 36px; font-size: 14px; border: 1px solid #ddd; border-radius: 8px; outline: none; background: #fff; font-family: inherit; transition: border-color 0.15s; }
+  .search-input:focus { border-color: #2D6A4F; }
+  .search-input::placeholder { color: #aaa; }
+
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .filters-route { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+  .route-label { font-size: 11px; color: #999; letter-spacing: 0.03em; margin-right: 2px; }
+
+  .pill { padding: 5px 12px; font-size: 12px; font-weight: 500; background: #fff; color: #888; border: 1px solid #e0e0e0; border-radius: 6px; cursor: pointer; transition: all 0.15s; white-space: nowrap; line-height: 1.4; font-family: inherit; }
+  .pill:hover { border-color: #ccc; }
+  .pill.active { font-weight: 600; }
+  .pill.small { padding: 3px 10px; font-size: 11px; }
+  .clear-btn { background: none; border: none; font-size: 11px; color: #999; cursor: pointer; text-decoration: underline; padding: 2px 4px; font-family: inherit; }
+
+  .results-count { font-size: 12px; color: #999; margin-bottom: 10px; letter-spacing: 0.01em; }
+
+  .terms-list { display: flex; flex-direction: column; gap: 4px; }
+
+  .term-card { background: #fff; border: 1px solid #e8e8e5; border-radius: 8px; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+  .term-card:hover { border-color: #d0d0cd; }
+  .term-card.expanded { box-shadow: 0 3px 16px rgba(0,0,0,0.06); }
+
+  .term-row { display: flex; align-items: center; padding: 11px 14px; gap: 10px; }
+  .term-icon { width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex-shrink: 0; }
+  .term-info { flex: 1; min-width: 0; }
+  .term-name { font-size: 14px; font-weight: 600; line-height: 1.3; color: #1a1a1a; }
+  .term-meta { font-size: 11px; color: #999; margin-top: 2px; }
+  .term-meta-sep { margin: 0 5px; color: #ddd; }
+  .route-badge { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 4px; white-space: nowrap; flex-shrink: 0; }
+  .chevron { font-size: 14px; color: #ccc; flex-shrink: 0; transition: transform 0.2s; }
+  .chevron.open { transform: rotate(180deg); }
+
+  .term-detail { padding: 0 14px 14px 54px; font-size: 13px; line-height: 1.6; display: none; }
+  .term-card.expanded .term-detail { display: block; }
+  .term-summary { color: #444; margin-bottom: 10px; }
+  .sales-tip { background: linear-gradient(135deg, #F0FAF4 0%, #FAFDF7 100%); border: 1px solid #C6E8D3; border-radius: 6px; padding: 10px 12px; font-size: 12px; line-height: 1.55; }
+  .sales-tip-label { font-weight: 700; color: #173B3F; }
+  .sales-tip-text { color: #2D6A4F; }
+
+  .legend { margin-top: 28px; padding: 16px 18px; background: #fff; border: 1px solid #e8e8e5; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+  .legend-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #173B3F; margin-bottom: 12px; }
+  .legend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .legend-item { display: flex; gap: 8px; align-items: flex-start; }
+  .legend-badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; white-space: nowrap; margin-top: 1px; flex-shrink: 0; }
+  .legend-desc { font-size: 12px; color: #666; line-height: 1.5; }
+
+  .footer { margin-top: 20px; padding: 12px 0; border-top: 1px solid #e8e8e5; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #bbb; }
+
+  .empty { text-align: center; padding: 40px 20px; color: #999; font-size: 14px; }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 22px; }
+    .term-detail { padding-left: 14px; }
+    .footer { flex-direction: column; gap: 4px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-row">
+      <svg width="28" height="28" viewBox="0 0 100 100" fill="none">
+        <path d="M50 5L90 27.5V72.5L50 95L10 72.5V27.5L50 5Z" fill="#56E39F" opacity="0.9"/>
+        <path d="M50 20L75 35V65L50 80L25 65V35L50 20Z" fill="#132A2E"/>
+        <path d="M50 35L62.5 42.5V57.5L50 65L37.5 57.5V42.5L50 35Z" fill="#56E39F"/>
+      </svg>
+      <span class="logo-text">andela</span>
+      <span class="internal-badge">internal</span>
+    </div>
+    <div class="header-label">Sales Team Reference</div>
+    <h1>Contract Terms Guide</h1>
+    <p class="header-sub">MSA v5.26.2 · Talent Marketplace SOW v5.26 · MNDA (Aug 2025)</p>
+    <div class="header-banner">
+      <span class="banner-label">How to use this guide</span>
+      <span class="banner-sep">|</span>
+      Look up any contract term below. The <strong>Route To</strong> badge shows who handles it first. Start with RevOps or Deals Desk — they'll bring in Legal when needed.
+    </div>
+  </div>
+</div>
+
+<div class="content">
+  <div class="search-wrap">
+    <div class="search-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </div>
+    <input type="text" class="search-input" id="searchInput" placeholder="Search terms, clauses, or keywords…">
+  </div>
+
+  <div class="filters" id="categoryFilters"></div>
+  <div class="filters-route" id="routeFilters"></div>
+  <div class="results-count" id="resultsCount"></div>
+  <div class="terms-list" id="termsList"></div>
+
+  <div class="legend">
+    <div class="legend-title">Escalation Routing Guide</div>
+    <div class="legend-grid">
+      <div class="legend-item">
+        <span class="legend-badge" style="background:#D9EFEA;color:#173B3F;border:1px solid rgba(23,59,63,0.09)">Deals Desk</span>
+        <span class="legend-desc">Pricing negotiations, non-standard commercial terms, Change Orders, rate locks, exclusivity requests</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-badge" style="background:#D4EDDA;color:#2D6A4F;border:1px solid rgba(45,106,79,0.09)">RevOps</span>
+        <span class="legend-desc">Invoice disputes, timesheet escalations, billing contacts, onboarding logistics, standard operational questions</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-badge" style="background:#F9EBF1;color:#7A2048;border:1px solid rgba(122,32,72,0.09)">Legal</span>
+        <span class="legend-desc">IP ownership, liability caps, indemnification, data privacy, compliance, governing law, any redline requests</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Andela Contract Terms Reference · Internal Use Only</span>
+    <span>Last updated June 2026</span>
+  </div>
+</div>
+
+<script>
+const TERMS = [
+  { category:"Financial", term:"Monthly Fees & Rates", document:"SOW", section:"§2 Talent Specifications, §4 Fees and Payment", summary:"Fixed monthly rates per Talent role/level during the Initial Term. Adjustable on renewal per MSA pricing terms.", routeTo:"Deals Desk", salesNote:"You set these during deal structuring. Changes after signing require a Change Order." },
+  { category:"Financial", term:"Payment Terms (Net 30)", document:"MSA + SOW", section:"MSA §3(a), SOW §4", summary:"All invoices due within 30 days of invoice date. Andela invoices monthly in arrears.", routeTo:"RevOps", salesNote:"This is standard and non-negotiable in the template. If a prospect asks for Net 45/60, escalate to Deals Desk." },
+  { category:"Financial", term:"Late Payment Interest", document:"MSA", section:"§3(e)", summary:"1.5% monthly interest on overdue invoices. Suspension rights at $50K/60 days overdue; termination rights at $100K/90 days.", routeTo:"RevOps", salesNote:"Don't negotiate these thresholds — they protect Andela's cash flow. If a client pushes back, loop in Deals Desk." },
+  { category:"Financial", term:"Early Termination Fee", document:"SOW", section:"§3 Termination for Convenience", summary:"$50,000 penalty if Client terminates with less than 90 days' notice. Full fees owed through the notice period regardless.", routeTo:"Deals Desk", salesNote:"This is a key commercial protection. Clients will ask about it — explain it's tied to our Talent commitments." },
+  { category:"Financial", term:"Notice Period Fee Obligation", document:"MSA + SOW", section:"MSA §2(b), SOW §3", summary:"Client pays all Talent fees for the full 90-day notice period, even if Talent does no work and timesheets show zero hours.", routeTo:"Deals Desk", salesNote:"This is explicitly called out as a fixed commitment. It's not contingent on utilization or timesheet submission." },
+  { category:"Financial", term:"Annual Price Updates", document:"MSA", section:"§3(f)", summary:"Andela may update pricing annually with 30 days' notice. Applies to new SOWs and auto-renewing SOWs, not mid-Initial Term SOWs.", routeTo:"Deals Desk", salesNote:"If a client wants a rate lock beyond the Initial Term, this is a Deals Desk conversation." },
+  { category:"Financial", term:"Expense Reimbursement", document:"MSA", section:"§3(d)", summary:"Client reimburses reasonable out-of-pocket and travel expenses. Pre-approval required unless SOW says otherwise.", routeTo:"RevOps", salesNote:"Rarely relevant for remote Talent engagements, but comes up for on-site Solutions work." },
+  { category:"Financial", term:"Fee Disputes", document:"MSA", section:"§3(b)", summary:"Client must dispute fees via billing@andela.com within 30 days of invoice. Undisputed amounts must be paid on time. No setoff rights.", routeTo:"RevOps", salesNote:"If a client claims they can withhold payment, point them to this section. Escalate active disputes to RevOps." },
+  { category:"Financial", term:"Taxes", document:"MSA", section:"§6", summary:"Client pays all sales/use/VAT taxes on top of fees. Andela collects and remits as required. Client reimburses uncollected taxes.", routeTo:"RevOps", salesNote:"Don't make commitments about tax treatment. If a client asks about tax exemptions, send to RevOps." },
+  { category:"Financial", term:"Non-Solicitation Placement Fee", document:"MSA", section:"§13", summary:"25% of Talent's first-year compensation if Client hires Talent directly. Applies during MSA Term + 6 months after.", routeTo:"Deals Desk", salesNote:"This comes up often. Clients can hire Talent — they just pay the placement fee. Don't waive or discount this without Deals Desk." },
+  { category:"Financial", term:"Change Order Fee Impact", document:"SOW", section:"§6, Exhibit A", summary:"Scope/Talent reductions require a Change Order. Client still owes fees for current billing period + 90 days after the Change Order.", routeTo:"Deals Desk", salesNote:"Clients sometimes think they can just drop a seat mid-month. They can't — it requires a formal Change Order with fee implications." },
+  { category:"Financial", term:"Timesheet-Based Billing", document:"MSA", section:"§3(g)", summary:"Client must approve timesheets within 5 business days. 10-day dispute window. Andela can invoice from internal records if client delays.", routeTo:"RevOps", salesNote:"If a client is late on timesheet approvals, RevOps handles the escalation. Andela can bill from its own records if needed." },
+  { category:"Business", term:"Scope of Services", document:"MSA + SOW", section:"MSA §1, SOW §1", summary:"MSA is a framework covering Talent Marketplace, Training, vCoE, and Solutions. Each SOW defines the specific engagement. SOW controls over MSA on conflicts.", routeTo:"Deals Desk", salesNote:"The MSA is signed once. You build each deal via SOWs. Make sure the SOW accurately describes what you're selling." },
+  { category:"Business", term:"Talent Specifications", document:"SOW", section:"§2", summary:"Role, level, quantity (seats), monthly rate, start date, and duration for each Talent position.", routeTo:"Deals Desk", salesNote:"This is your deal configuration. Fill this out carefully — it's what we invoice against." },
+  { category:"Business", term:"SOW Term & Auto-Renewal", document:"MSA + SOW", section:"MSA §2(a), SOW §3", summary:"SOW runs for a 1-year Initial Term, then auto-renews annually. Cannot be terminated in the first 90 days.", routeTo:"Deals Desk", salesNote:"The 90-day lock-in and auto-renewal are standard. If a client wants a shorter term, that's a Deals Desk decision." },
+  { category:"Business", term:"Termination for Convenience", document:"MSA + SOW", section:"MSA §2(b), SOW §3", summary:"MSA: 6 months' notice. SOW: 90 days' notice. SOWs cannot be partially terminated — only full termination or Change Orders.", routeTo:"Deals Desk", salesNote:"Notice periods are a frequent negotiation point. Know that shortening them reduces our revenue protection." },
+  { category:"Business", term:"Termination for Cause", document:"MSA", section:"§2(c)", summary:"Either party can terminate for material breach with 14 days' written notice and cure opportunity.", routeTo:"Legal", salesNote:"If a client threatens termination for cause, stop and get Legal involved immediately." },
+  { category:"Business", term:"Talent Start Date Postponements", document:"MSA + SOW", section:"MSA §4, MSA §14(a)", summary:"Client can postpone once, max 10 business days, with 3 business days' advance notice. Late notice = fees accrue from original date.", routeTo:"RevOps", salesNote:"Clients sometimes delay starts repeatedly. After one postponement, further delays need Andela's written consent and may incur fees." },
+  { category:"Business", term:"Client Onboarding Obligations", document:"SOW", section:"§5", summary:"Client must provide tools, access, and credentials within 5 business days of start. Fees accrue from start date regardless of onboarding status.", routeTo:"RevOps", salesNote:"Set expectations with the client before signing: fees start on the start date, not when onboarding completes." },
+  { category:"Business", term:"Client Point of Contact", document:"SOW", section:"§5(b)", summary:"Client must assign a primary contact for day-to-day direction. Must ensure Talent stays productively engaged.", routeTo:"RevOps", salesNote:"If Talent is sitting idle because the client isn't providing direction, that's on the client — fees still apply." },
+  { category:"Business", term:"Performance Feedback Window", document:"SOW", section:"§5(c)", summary:"Client must raise Talent performance concerns in writing within 10 business days of the issue arising.", routeTo:"RevOps", salesNote:"If a client complains about Talent performance weeks later, remind them of this window. Late complaints weaken their position." },
+  { category:"Business", term:"Talent Replacement", document:"MSA + SOW", section:"MSA §14(a), SOW §6", summary:"Andela can replace Talent with 5 days' notice. If Talent leaves, replacement within 15 business days. 30-day ramp-up period. No fees while seat is unfilled.", routeTo:"RevOps", salesNote:"Good news for clients: they don't pay for unfilled seats. But there's a ramp-up period for replacements." },
+  { category:"Business", term:"Change Orders", document:"SOW", section:"§6, Exhibit A", summary:"All scope, schedule, or fee changes require a signed Change Order. Andela can decline. No out-of-scope work without one.", routeTo:"Deals Desk", salesNote:"Never agree to scope changes verbally. Always route through a formal Change Order." },
+  { category:"Business", term:"Publicity & Marketing Rights", document:"MSA", section:"§12", summary:"Andela can use Client's name/logo on website and marketing. Can create case studies (with approval) and request reference calls.", routeTo:"Deals Desk", salesNote:"This is already in the template. If a client wants to remove it, escalate — it has real marketing value." },
+  { category:"Business", term:"Non-Exclusivity", document:"MSA", section:"§11", summary:"Andela can serve competing clients and engage in other business. No exclusivity in either direction.", routeTo:"Deals Desk", salesNote:"If a client requests exclusivity, that's a major commercial term — Deals Desk must be involved." },
+  { category:"Business", term:"Service-Specific Terms", document:"MSA", section:"§14(a–d)", summary:"Separate operational rules for Talent Marketplace, Solutions, vCoE, and Training. These override general MSA terms on conflict.", routeTo:"Deals Desk", salesNote:"Make sure you know which service line you're selling — the rules differ on staffing, billing, and client obligations." },
+  { category:"Business", term:"MNDA Purpose & Scope", document:"MNDA", section:"§1–3", summary:"Governs confidential information shared during pre-deal discussions. Covers all info disclosed before, on, or after the MNDA date.", routeTo:"RevOps", salesNote:"Sign this before sharing any pricing, Talent details, or proprietary info with a prospect." },
+  { category:"Legal", term:"Intellectual Property — Core IP", document:"MSA", section:"§5 (Core IP)", summary:"Each party keeps its pre-existing IP. Andela retains tools, frameworks, methodologies. Client retains its content and materials.", routeTo:"Legal", salesNote:"Clients sometimes assume they own everything. They don't — Andela's pre-existing tools and frameworks stay ours." },
+  { category:"Legal", term:"Intellectual Property — Deliverables", document:"MSA", section:"§5 (Deliverable IP)", summary:"Work product specifically created for Client and identified as a deliverable in the SOW becomes Client's property upon full payment.", routeTo:"Legal", salesNote:"Key nuance: only items explicitly listed as 'deliverables' in the SOW transfer. General work product does not automatically transfer." },
+  { category:"Legal", term:"Developed Tools", document:"MSA", section:"§5 (Developed Tools)", summary:"General-purpose tools Andela builds independently (not at Client's direction, not a SOW deliverable) remain Andela's property.", routeTo:"Legal", salesNote:"If a client asks 'who owns the code?' — the answer depends on whether it's a Deliverable, Core IP, or Developed Tool." },
+  { category:"Legal", term:"License Grants", document:"MSA", section:"§5 (Licenses)", summary:"Client gets a perpetual license to Andela Core IP/Developed Tools embedded in Deliverables. Andela gets a SOW-term license to Client Core IP.", routeTo:"Legal", salesNote:"Don't promise clients they 'own everything.' They own Deliverables and get licenses to embedded Andela IP." },
+  { category:"Legal", term:"Warranties", document:"MSA", section:"§7(a–e)", summary:"Andela warrants Talent competency, suitable tool selection, and clean title. Everything else is AS-IS. AI outputs carry an explicit disclaimer.", routeTo:"Legal", salesNote:"Never make warranty promises beyond what's in §7. The AI disclaimer is especially important — clients own the risk of AI outputs." },
+  { category:"Legal", term:"Warranty Remedy", document:"MSA", section:"§7(c)", summary:"Client must give written notice of breach. Andela gets 30 days to cure. Remedy is re-performance or refund of fees for 30 days before notice. That's it.", routeTo:"Legal", salesNote:"If a client demands credits or refunds, the contractual remedy is narrow. Don't agree to more without Legal." },
+  { category:"Legal", term:"Indemnification", document:"MSA", section:"§8", summary:"Andela indemnifies for legal violations and Deliverable IP infringement. Client indemnifies for its legal violations and data/IP it provides.", routeTo:"Legal", salesNote:"Never expand indemnification scope in side conversations. These carve-outs are carefully drafted." },
+  { category:"Legal", term:"Limitation of Liability", document:"MSA", section:"§9", summary:"Cap: 12 months' fees under the applicable SOW. No consequential/indirect damages for anyone. Exceptions: indemnification, fraud, fee obligations.", routeTo:"Legal", salesNote:"If a client asks for unlimited liability or higher caps, that's a Legal escalation — these protect both sides." },
+  { category:"Legal", term:"Confidentiality (MSA)", document:"MSA", section:"§10", summary:"Mutual NDA covering technical data, business plans, pricing, and agreement terms. Survives 3 years post-termination. Standard carve-outs apply.", routeTo:"Legal", salesNote:"This is built into the MSA, so a separate NDA is only needed for pre-deal discussions (that's what the MNDA is for)." },
+  { category:"Legal", term:"Confidentiality (MNDA)", document:"MNDA", section:"§2, §4, §5", summary:"Covers Proprietary Information shared pre-deal. Broader definition than MSA. 5-year term; trade secret obligations are perpetual.", routeTo:"Legal", salesNote:"Use the MNDA before you have an MSA in place. Once the MSA is signed, §10 of the MSA governs." },
+  { category:"Legal", term:"MNDA — Return/Destruction", document:"MNDA", section:"§7", summary:"On request or termination, recipient must return or destroy all Proprietary Information. Legal counsel may keep one archival copy.", routeTo:"Legal", salesNote:"If a deal falls through, the prospect can ask for their materials back. Legal handles this." },
+  { category:"Legal", term:"MNDA — Injunctive Relief", document:"MNDA", section:"§10(e)", summary:"Breach entitles disclosing party to specific performance and injunctive relief in addition to other remedies.", routeTo:"Legal", salesNote:"This means a court can order someone to stop disclosing info — it's a strong enforcement mechanism." },
+  { category:"Legal", term:"Data Privacy / DPA", document:"MSA", section:"§17, Exhibit A (DPA)", summary:"Full Data Processing Addendum covering GDPR, UK GDPR, CCPA, and Swiss law. Andela is Processor; Client is Controller. Includes EU/UK Standard Contractual Clauses.", routeTo:"Legal", salesNote:"If a client asks about data privacy, point them to the DPA. Don't make verbal commitments about data handling — it's all in the exhibit." },
+  { category:"Legal", term:"HIPAA", document:"MSA", section:"§5 (Platform Usage)", summary:"If Client provides HIPAA-regulated data, a separate Business Associate Agreement must be signed before sharing that data.", routeTo:"Legal", salesNote:"Healthcare clients will ask about this. The answer is: we can do it, but a BAA is required first. Get Legal involved." },
+  { category:"Legal", term:"Governing Law & Disputes", document:"MSA + MNDA", section:"MSA §16(g), MNDA §10(c)", summary:"New York law governs both. MSA disputes go to binding JAMS arbitration in NYC (single arbitrator). MNDA defaults to NY courts.", routeTo:"Legal", salesNote:"Non-negotiable for sales. If a client insists on different jurisdiction, escalate to Legal." },
+  { category:"Legal", term:"Assignment", document:"MSA", section:"§16(f)", summary:"No assignment without consent, except to affiliates or in M&A transactions where assignee agrees to be bound.", routeTo:"Legal", salesNote:"Comes up when a client is being acquired. The contract can transfer — but only under specific conditions." },
+  { category:"Legal", term:"Force Majeure", document:"MSA", section:"§16(b)", summary:"Neither party liable for delays from events beyond reasonable control (natural disasters, government actions, pandemics). Payment obligations excluded.", routeTo:"Legal", salesNote:"Force majeure does NOT excuse payment. If a client claims they can't pay due to external events, that's not covered." },
+  { category:"Legal", term:"Residual Knowledge", document:"MSA", section:"§15", summary:"Andela can use ideas and know-how retained in Talent's unaided memory, excluding reconstructed Confidential Information.", routeTo:"Legal", salesNote:"This protects Andela's ability to use Talent on future projects. Clients sometimes push back — Legal handles it." },
+  { category:"Legal", term:"Survival Clauses", document:"MSA", section:"§16(j)", summary:"IP, Warranties, Indemnification, Liability Limits, Confidentiality, Non-Solicitation, Residuals, and Standard Terms all survive termination.", routeTo:"Legal", salesNote:"Even after the contract ends, most protective provisions live on. Important context for termination discussions." },
+  { category:"Legal", term:"Independent Contractor Status", document:"MSA + SOW", section:"MSA §16(a), SOW §5", summary:"Talent are Andela contractors, not Client employees. No employment, agency, or joint venture relationship created.", routeTo:"Legal", salesNote:"Critical: never describe Talent as the client's employees in any communication. This has legal consequences." },
+  { category:"Legal", term:"MNDA Term", document:"MNDA", section:"§8", summary:"5-year term from Effective Date. Either party can terminate on 30 days' notice. Confidentiality obligations survive; trade secret protections are perpetual.", routeTo:"Legal", salesNote:"The MNDA has its own lifecycle separate from the MSA. Don't confuse the two." },
+  { category:"Legal", term:"Proprietary Information Definition", document:"MNDA", section:"§2", summary:"Covers trade secrets, product plans, financials, pricing, inventions, and know-how. Includes oral disclosures if documented within 30 days.", routeTo:"Legal", salesNote:"Very broad definition. Anything shared in pre-deal conversations could qualify. Be careful what you share before the MNDA is signed." },
+];
+
+const CAT_META = {
+  Financial: { color:"#173B3F", bg:"#E6F2EE", border:"#A8D5C2", icon:"$" },
+  Business:  { color:"#6B4D1F", bg:"#FDF5E9", border:"#E8D4A8", icon:"⚙" },
+  Legal:     { color:"#5C1A3A", bg:"#F9EBF1", border:"#DDB3CA", icon:"§" }
+};
+const ROUTE_META = {
+  "Deals Desk": { color:"#173B3F", bg:"#D9EFEA" },
+  "RevOps":     { color:"#2D6A4F", bg:"#D4EDDA" },
+  "Legal":      { color:"#7A2048", bg:"#F9EBF1" }
+};
+
+let activeCat = "all", activeRoute = "all", expandedIdx = null, query = "";
+
+function render() {
+  const filtered = TERMS.filter(t => {
+    if (activeCat !== "all" && t.category !== activeCat) return false;
+    if (activeRoute !== "all" && t.routeTo !== activeRoute) return false;
+    if (query) {
+      const q = query.toLowerCase();
+      return t.term.toLowerCase().includes(q) || t.summary.toLowerCase().includes(q) || t.salesNote.toLowerCase().includes(q);
+    }
+    return true;
+  });
+
+  const counts = { Financial:0, Business:0, Legal:0 };
+  TERMS.forEach(t => counts[t.category]++);
+
+  // Category pills
+  const cf = document.getElementById("categoryFilters");
+  cf.innerHTML = "";
+  cf.appendChild(makePill("All terms (" + TERMS.length + ")", activeCat === "all", () => { activeCat = "all"; render(); }));
+  for (const [cat, m] of Object.entries(CAT_META)) {
+    cf.appendChild(makePill(m.icon + "  " + cat + " (" + counts[cat] + ")", activeCat === cat, () => { activeCat = activeCat === cat ? "all" : cat; render(); }, m.color, m.bg));
+  }
+
+  // Route pills
+  const rf = document.getElementById("routeFilters");
+  rf.innerHTML = '<span class="route-label">Route to:</span>';
+  for (const [route, m] of Object.entries(ROUTE_META)) {
+    rf.appendChild(makePill(route, activeRoute === route, () => { activeRoute = activeRoute === route ? "all" : route; render(); }, m.color, m.bg, true));
+  }
+  if (activeRoute !== "all") {
+    const cb = document.createElement("button");
+    cb.className = "clear-btn";
+    cb.textContent = "clear";
+    cb.onclick = () => { activeRoute = "all"; render(); };
+    rf.appendChild(cb);
+  }
+
+  document.getElementById("resultsCount").textContent = "Showing " + filtered.length + " of " + TERMS.length + " terms";
+
+  // Terms
+  const list = document.getElementById("termsList");
+  list.innerHTML = "";
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="empty">No terms match your current filters.</div>';
+    return;
+  }
+
+  filtered.forEach((t, i) => {
+    const cm = CAT_META[t.category];
+    const rm = ROUTE_META[t.routeTo];
+    const isOpen = expandedIdx === t.term;
+
+    const card = document.createElement("div");
+    card.className = "term-card" + (isOpen ? " expanded" : "");
+    if (isOpen) card.style.borderColor = cm.border;
+
+    card.innerHTML =
+      '<div class="term-row">' +
+        '<span class="term-icon" style="background:' + cm.bg + ';color:' + cm.color + ';border:1px solid ' + cm.border + '66">' + cm.icon + '</span>' +
+        '<div class="term-info">' +
+          '<div class="term-name">' + esc(t.term) + '</div>' +
+          '<div class="term-meta">' + esc(t.document) + '<span class="term-meta-sep">/</span>' + esc(t.section) + '</div>' +
+        '</div>' +
+        '<span class="route-badge" style="background:' + rm.bg + ';color:' + rm.color + ';border:1px solid ' + rm.color + '18">→ ' + esc(t.routeTo) + '</span>' +
+        '<span class="chevron' + (isOpen ? ' open' : '') + '">▾</span>' +
+      '</div>' +
+      '<div class="term-detail">' +
+        '<div class="term-summary">' + esc(t.summary) + '</div>' +
+        '<div class="sales-tip"><span class="sales-tip-label">Sales tip </span><span class="sales-tip-text">' + esc(t.salesNote) + '</span></div>' +
+      '</div>';
+
+    card.onclick = () => { expandedIdx = isOpen ? null : t.term; render(); };
+    list.appendChild(card);
+  });
+}
+
+function makePill(label, active, onClick, aColor, aBg, small) {
+  const b = document.createElement("button");
+  b.className = "pill" + (active ? " active" : "") + (small ? " small" : "");
+  b.textContent = label;
+  if (active && aColor) { b.style.background = aBg; b.style.color = aColor; b.style.borderColor = aColor + "30"; }
+  else if (active) { b.style.background = "#D9EFEA"; b.style.color = "#173B3F"; b.style.borderColor = "#173B3F30"; }
+  b.onclick = (e) => { e.stopPropagation(); onClick(); };
+  return b;
+}
+
+function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+document.getElementById("searchInput").addEventListener("input", function(e) {
+  query = e.target.value;
+  expandedIdx = null;
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
